@@ -40,7 +40,7 @@ impl Quality {
 	#[must_use]
 	/// # New.
 	pub(crate) fn new(kind: ImageKind, quality: Option<NonZeroU8>) -> Self {
-		quality.map_or_else(|| Self::Lossless(kind), |q| Self::Lossy(kind, q))
+		quality.map_or(Self::Lossless(kind), |q| Self::Lossy(kind, q))
 	}
 }
 
